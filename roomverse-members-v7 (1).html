@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROOMVERSE — YKSG 3 · Room 1107</title>
+<style>
+:root{--navy:#101a2b;--panel:#17243a;--muted:#9aa9bc;--mint:#7ce0bd;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1422;color:#f4f7fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+#app{height:100%;display:grid;grid-template-columns:1fr 340px;grid-template-rows:76px 1fr}
+header{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:rgba(13,22,37,.96);border-bottom:1px solid var(--line);z-index:2}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.12em}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#83e6c5,#4d9dba);display:grid;place-items:center;color:#102033;font-weight:900}.sub{font-size:12px;color:var(--muted);letter-spacing:0;margin-top:3px;font-weight:500}
+.header-right{display:flex;align-items:center;gap:10px}.live{font-size:11px;color:#a5f0d4;background:rgba(66,190,145,.13);border:1px solid rgba(124,224,189,.28);padding:7px 10px;border-radius:20px}
+button{border:1px solid var(--line);background:#22324a;color:#edf4fc;border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}button:hover{border-color:#7ce0bd;background:#2b415b}.stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 42%,#26364a,#101a2b 68%)}#scene{width:100%;height:100%;display:block;touch-action:none}.hint{position:absolute;left:22px;bottom:20px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(14,24,39,.78);color:#c6d2df;font-size:12px;backdrop-filter:blur(12px)}
+.sidebar{background:#111d30;border-left:1px solid var(--line);padding:22px 18px;overflow:auto}.eyebrow{color:var(--mint);font-size:10px;font-weight:800;letter-spacing:.16em}.sidebar h1{font-size:25px;margin:7px 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.stat{background:#1a2940;border:1px solid var(--line);border-radius:12px;padding:12px 10px}.stat b{font-size:22px;display:block}.stat span{font-size:10px;color:var(--muted)}.section-title{font-size:12px;color:#cbd7e5;font-weight:750;margin:22px 0 10px;letter-spacing:.04em}.member{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:rgba(255,255,255,.025);cursor:pointer}.member.vacant .avatar{background:#493d32;color:#f5c78b}.member.vacant small{color:#e6bd85}.member:hover,.member.active{border-color:rgba(124,224,189,.65);background:rgba(124,224,189,.08)}.avatar{height:36px;width:36px;border-radius:11px;background:#304761;display:grid;place-items:center;color:#b9f4df;font-weight:800}.member b{font-size:12px;display:block}.member small{font-size:10px;color:var(--muted)}.member .arrow{margin-left:auto;color:#91a5ba}.profile{margin-top:20px;padding:15px;border-radius:14px;background:linear-gradient(145deg,#20334b,#17263b);border:1px solid var(--line);min-height:150px}.profile-top{display:flex;align-items:center;justify-content:space-between}.profile h2{font-size:16px;margin:12px 0 4px}.profile p{font-size:11px;color:#afbdcd;line-height:1.55;margin:5px 0}.tag{display:inline-block;font-size:10px;color:#aaf0d8;border:1px solid rgba(124,224,189,.25);padding:5px 8px;border-radius:20px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.detail-grid>div{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}.detail-grid small{display:block;color:#91a5ba;font-size:9px;margin-bottom:5px}.detail-grid b{font-size:11px;overflow-wrap:anywhere}.detail-grid .wide{grid-column:1/3}.member-about{margin-top:12px!important}.footer-note{font-size:10px;color:#71849b;line-height:1.6;margin-top:20px}
+#interact{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);padding:10px 15px;border-radius:12px;background:rgba(12,22,36,.88);border:1px solid rgba(124,224,189,.45);font-size:12px;display:none;pointer-events:none}#minimap{position:absolute;right:16px;top:16px;width:145px;height:180px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(10,18,30,.78)}#toast{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#172941;border:1px solid rgba(124,224,189,.4);padding:9px 13px;border-radius:10px;font-size:12px;opacity:0;transition:.2s;pointer-events:none}#toast.show{opacity:1}
+@media(max-width:850px){#app{grid-template-columns:1fr;grid-template-rows:64px minmax(300px,1fr) 300px}header{grid-column:1}.header-right .live{display:none}.sidebar{border-left:0;border-top:1px solid var(--line);padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.sidebar>h1,.sidebar>.eyebrow,.sidebar>.muted,.stats,.section-title,.footer-note{grid-column:1/3}.member-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.member{margin:3px 0}.profile{margin-top:8px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><div class="logo">R</div><div>ROOMVERSE<div class="sub">YKSG 3 · ROOM NO. 1107</div></div></div><div class="header-right"><span class="live">● INTERACTIVE 3D ROOM</span><button id="walk">Enter room</button><button id="reset">Reset view</button><button id="top">Top view</button><button id="dayNight">Night mode</button><button id="lights">Lights: ON</button><button id="fanSwitch">Fans: ON</button></div></header>
+<main class="stage"><canvas id="scene"></canvas><div id="toast">Select any bed or desk to view its resident</div><div class="hint" id="hint">Drag to rotate · Scroll to zoom · Click a bed or desk to explore</div><div id="interact">Press <b>E</b> to interact</div><canvas id="minimap" width="180" height="225"></canvas></main>
+<aside class="sidebar"><div class="eyebrow">VIRTUAL DORMITORY</div><h1>YKSG 3</h1><div class="muted">Hall Room · Room No. 1107<br>A realistic interactive model of your hall room.</div><div class="stats"><div class="stat"><b>4 / 5</b><span>OCCUPIED</span></div><div class="stat"><b>05</b><span>BEDS</span></div><div class="stat"><b>04</b><span>RESIDENTS</span></div></div><div class="section-title">YKSG 3 · ROOM 1107 MEMBERS</div><div class="member-list" id="members"></div><div class="profile" id="profile"><div class="profile-top"><span class="tag">ROOM GUIDE</span><span style="font-size:10px;color:#91a5ba">WELCOME</span></div><h2>Explore your room</h2><p>Choose a bed or study desk in the 3D room. Four beds are occupied; Bed 4 is vacant.</p></div><div class="footer-note">Prototype · Room dimensions: 25 × 20 × 11 ft · Beds: 7 × 3 ft<br>Hall: YKSG 3 · Room: 1107<br>Room occupancy: 4 / 5 · Member details supplied for this room.</div></aside>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+const MEMBERS=[
+ {name:'Manik',id:'253-35-717',dept:'Software Engineering',batch:'253',phone:'01304153905',blood:'A+',district:'Bogura',bed:'Bed 1',desk:'Desk 1',occupied:true,about:'Room member · Software Engineering'},
+ {name:'Maruf Mostofa Sourov',id:'253-35-594',dept:'Software Engineering',batch:'253',phone:'01750676865',blood:'B+',district:'Kurigram Sadar',bed:'Bed 2',desk:'Desk 2',occupied:true,about:'Room member · Software Engineering'},
+ {name:'Sourov Kumar Sarkar',id:'253-15-113',dept:'Computer Science & Engineering',batch:'253',phone:'01776133188',blood:'O+',district:'Kurigram',bed:'Bed 3',desk:'Desk 3',occupied:true,about:'Room member · Computer Science & Engineering'},
+ {name:'Vacant',id:'—',dept:'—',batch:'—',phone:'—',blood:'—',district:'—',bed:'Bed 4',desk:'Desk 4',occupied:false,about:'No member assigned yet.'},
+ {name:'Ebrahim Sakib',id:'262-35-281',dept:'Software Engineering',batch:'262',phone:'01799000301',blood:'B+',district:'Jashore',bed:'Bed 5',desk:'Desk 5',occupied:true,about:'Room member · Software Engineering'}
+];
+const canvas=document.querySelector('#scene'), stage=document.querySelector('.stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#172438');scene.fog=new THREE.Fog('#172438',35,75);
+const camera=new THREE.PerspectiveCamera(43,1,.1,150);camera.position.set(22,20,28);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,2,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.5;controls.minDistance=12;controls.maxDistance=55;
+const walkControls=new PointerLockControls(camera,renderer.domElement);let walking=false;const keys={};let walkToastTimer;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(walkToastTimer);walkToastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+scene.add(new THREE.HemisphereLight(0xeaf3ff,0x9b8b78,2.1));const sun=new THREE.DirectionalLight(0xffedcf,2.4);sun.position.set(-8,18,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-20;sun.shadow.camera.right=20;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;scene.add(sun);
+const room=new THREE.Group();scene.add(room);const clickable=[];const fanAssemblies=[];const roomLights=[];let nightMode=false;let lightsOn=true;let fansOn=true;let doorAngle=0,doorTarget=0;let nearObject=null;
+const mat=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const floorMat=mat('#d8d9d5',.25),wallMat=mat('#f0f0eb'),wood=mat('#98643b'),woodLight=mat('#bd8a57'),dark=mat('#263443'),fabric=mat('#d8d1c6'),white=mat('#f7f5ef'),metal=mat('#66717b',.35,.6),glass=new THREE.MeshPhysicalMaterial({color:'#b9d9e8',roughness:.15,metalness:.05,transparent:true,opacity:.42});
+function box(parent,name,x,y,z,w,h,d,material,cast=true,receive=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.name=name;m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=receive;parent.add(m);return m}
+// Room footprint follows the user's portrait floor-plan sketch: 20 ft wide × 25 ft long.
+box(room,'Floor',0,-.18,0,20,.36,25,floorMat,false,true);
+// Back wall has a real doorway opening aligned with the entrance door.
+box(room,'Back wall left',-8.25,5.5,-12.5,3.5,11,.25,wallMat,false,true);
+box(room,'Back wall right',3.275,5.5,-12.5,13.45,11,.25,wallMat,false,true);
+box(room,'Back wall above doorway',-6.7,9.45,-12.5,3.1,3.1,.25,wallMat,false,true);
+box(room,'Left wall',-10,5.5,0,.25,11,25,wallMat,false,true);
+box(room,'Right wall',10,5.5,0,.25,11,25,wallMat,false,true);
+box(room,'Back skirting',0,.18,-12.32,19.8,.36,.12,mat('#c5c5be'),false);
+function windowUnitFront(x,z=12.34,w=5.4){box(room,'Window glass',x,6.2,z,w,3.5,.08,glass,false);for(const yy of [4.45,7.95])box(room,'Window frame',x,yy,z+.07,w+.18,.12,.14,white,false);for(const xx of [x-w/2,x,x+w/2])box(room,'Window mullion',xx,6.2,z+.08,.10,3.5,.15,white,false);for(let i=-2;i<=2;i++)box(room,'Window grille',x+i*w/5,6.2,z+.17,.045,3.4,.04,metal,false)}
+// Two large windows and high ventilation are on the wall beside Beds 3 and 4.
+windowUnitFront(-5.1);windowUnitFront(5.1);
+for(let i=0;i<13;i++)box(room,'Ventilation slat',-8.2+i*1.37,8.8,12.34,.10,.10,1.0,metal,false);
+// Keep the door on the opposite wall so it does not overlap the windows.
+// Proper doorway frame: two side jambs and a top lintel (never a solid blocker).
+box(room,'Door jamb left',-8.22,2.25,-12.32,.16,4.5,.22,wood,false);
+box(room,'Door jamb right',-5.18,2.25,-12.32,.16,4.5,.22,wood,false);
+box(room,'Door lintel',-6.70,4.52,-12.32,3.2,.18,.22,wood,false);
+const doorPivot=new THREE.Group();doorPivot.position.set(-8.12,0,-12.16);room.add(doorPivot);
+const doorPanel=box(doorPivot,'Door panel',1.43,2.2,0,2.86,4.35,.14,woodLight,false);
+// Brass room-number plaque with legible 1107 lettering on the inside face.
+const plaqueMat=mat('#b58a43',.32,.62);const plaque=box(doorPivot,'Room number plaque 1107',1.43,3.72,.09,1.05,.48,.055,plaqueMat,false);
+const numberCanvas=document.createElement('canvas');numberCanvas.width=512;numberCanvas.height=256;const nctx=numberCanvas.getContext('2d');nctx.fillStyle='#b58a43';nctx.fillRect(0,0,512,256);nctx.strokeStyle='#f5dfaa';nctx.lineWidth=12;nctx.strokeRect(9,9,494,238);nctx.fillStyle='#172438';nctx.font='bold 150px Arial';nctx.textAlign='center';nctx.textBaseline='middle';nctx.fillText('1107',256,132);const numberTexture=new THREE.CanvasTexture(numberCanvas);numberTexture.colorSpace=THREE.SRGBColorSpace;const numberFace=new THREE.Mesh(new THREE.PlaneGeometry(.98,.42),new THREE.MeshBasicMaterial({map:numberTexture}));numberFace.position.set(1.43,3.72,.122);doorPivot.add(numberFace);
+box(doorPivot,'Door handle',2.55,2.2,.13,.09,.55,.10,metal,false);
+function fan(x,z){const assembly=new THREE.Group();assembly.position.set(x,10.35,z);room.add(assembly);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.22,20),metal);hub.position.set(0,0,0);assembly.add(hub);for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const blade=box(assembly,'Ceiling fan blade',Math.cos(a)*1.15,0,Math.sin(a)*1.15,2.2,.07,.28,dark,false);blade.rotation.y=-a;}fanAssemblies.push(assembly)}
+for(const x of [-4.5,4.5])for(const z of [-8,0,8])fan(x,z);
+for(const x of [-4.5,4.5])for(const z of [-9,-3,3,9]){box(room,'Ceiling light',x,10.72,z,2.4,.10,.32,white,false);const pl=new THREE.PointLight(0xffe7c4,1.25,13);pl.position.set(x,9.9,z);room.add(pl);roomLights.push(pl)}
+// Five stations follow the hand-drawn plan. Each bed is approximately 7 × 3 ft.
+function addBed(i,x,z,orientation='vertical'){
+ const g=new THREE.Group();g.position.set(x,0,z);room.add(g);const id=i+1;
+ const horizontal=orientation==='horizontal', bw=horizontal?7:3, bd=horizontal?3:7;
+ box(g,'Bed frame '+id,0,.48,0,bw,.48,bd,wood);
+ box(g,'Mattress '+id,0,.82,0,bw-.18,.32,bd-.18,white);
+ // Beds 1, 2 and 3 have their head/pillow ends reversed as requested.
+ const reverseHead=id<=3;
+ const pillowX=horizontal?(reverseHead?bw/2-1.0:-bw/2+1.0):0;
+ const pillowZ=horizontal?0:(reverseHead?bd/2-1.0:-bd/2+1.0);
+ box(g,'Pillow '+id,pillowX,1.08,pillowZ,horizontal?1.45:1.65,.22,horizontal?1.65:.95,fabric);
+ const headX=horizontal?(reverseHead?bw/2: -bw/2):0;
+ const headZ=horizontal?0:(reverseHead?bd/2:-bd/2);
+ box(g,'Headboard '+id,headX,1.18,headZ,horizontal?.18:bw,1.55,horizontal?bd:.18,woodLight);
+ box(g,'Blanket '+id,horizontal?.8:0,1.02,horizontal?0:1.0,horizontal?4.0:2.82,.13,horizontal?2.82:4.0,mat(['#9eb8b0','#b5a6c5','#b7a17f','#8ea9c1','#c28e8e'][i]));
+ for(const xx of (horizontal?[-bw/2+.25,bw/2-.25]:[-1.25,1.25]))for(const zz of (horizontal?[-1.25,1.25]:[-bd/2+.25,bd/2-.25]))box(g,'Bed leg',xx,.22,zz,.16,.44,.16,metal);
+ const hit=box(g,'BED_'+id,0,1.27,0,bw,.55,bd,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),false);hit.userData={member:i,type:'bed'};clickable.push(hit);
+}
+function addDesk(i,x,z){
+ const g=new THREE.Group();g.position.set(x,0,z);room.add(g);
+ box(g,'Desk top '+(i+1),0,2.55,0,3.5,.18,1.8,woodLight);
+ for(const xx of [-1.55,1.55])for(const zz of [-.72,.72])box(g,'Desk leg',xx,1.25,zz,.12,2.45,.12,metal);
+ box(g,'Desk modesty panel',0,1.5,.68,2.7,1.3,.12,wood);
+ box(g,'Monitor',0,3.35,-.35,1.35,.9,.12,dark);box(g,'Monitor stand',0,2.95,-.35,.12,.35,.12,metal);
+ box(g,'Keyboard',0,2.69,.38,1.2,.06,.38,dark);
+ box(g,'Desk lamp base',1.2,2.69,-.55,.35,.08,.35,metal);box(g,'Desk lamp stem',1.2,2.98,-.55,.07,.55,.07,metal);box(g,'Desk lamp shade',1.2,3.28,-.55,.48,.22,.48,white);
+ const hit=box(g,'DESK_'+(i+1),0,3.4,0,3.7,1.6,2,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),false);hit.userData={member:i,type:'desk'};clickable.push(hit);
+}
+const stations=[
+ {bed:[5.0,-10.8,'horizontal'],desk:[4.6,-7.8],chair:[4.6,-5.9]},
+ {bed:[8.25,-3.6,'vertical'],desk:[4.8,-3.4],chair:[2.9,-3.4]},
+ {bed:[8.25,8.0,'vertical'],desk:[4.8,6.0],chair:[2.9,6.0]},
+ {bed:[-5.0,10.8,'horizontal'],desk:[-5.0,7.2],chair:[-5.0,5.3]},
+ {bed:[-8.25,0.0,'vertical'],desk:[-4.8,-1.6],chair:[-6.5,-1.6]}
+];
+function addChair(i,x,z){
+ const g=new THREE.Group();g.position.set(x,0,z);room.add(g);
+ box(g,'Chair seat '+(i+1),0,1.55,0,1.25,.18,1.15,dark);
+ box(g,'Chair back '+(i+1),0,2.15,-.48,1.25,1.15,.16,metal);
+ for(const xx of [-.48,.48])for(const zz of [-.42,.42])box(g,'Chair leg',xx,.76,zz,.09,1.5,.09,metal);
+}
+stations.forEach((s,i)=>{addBed(i,...s.bed);addDesk(i,...s.desk);addChair(i,...s.chair)});
+// Small shared storage occupies the free upper-left wall section.
+box(room,'Shared storage cabinet',-8.4,1.35,-9.3,2.4,2.7,1.2,wood);
+box(room,'Cabinet door',-7.17,1.35,-9.3,.08,2.45,1.0,woodLight);
+// soft floor tile seams
+const seam=mat('#c5c8c7',.5);for(let x=-8;x<=8;x+=4)box(room,'Tile seam',x,.006,0,.018,.008,24,seam,false,false);for(let z=-10;z<=10;z+=5)box(room,'Tile seam',0,.007,z,19,.008,.018,seam,false,false);
+// UI member list
+const list=document.querySelector('#members');MEMBERS.forEach((m,i)=>{const el=document.createElement('div');el.className='member'+(!m.occupied?' vacant':'');el.innerHTML=`<div class="avatar">${m.occupied?String(i+1).padStart(2,'0'):'—'}</div><div><b>${m.bed} · ${m.name}</b><small>${m.occupied?'Occupied':'Vacant'}${m.occupied?' · '+m.dept:''}</small></div><span class="arrow">↗</span>`;el.addEventListener('click',()=>selectMember(i,'profile'));list.appendChild(el)});
+function selectMember(i,type){const m=MEMBERS[i];document.querySelectorAll('.member').forEach((el,j)=>el.classList.toggle('active',j===i));const profile=document.querySelector('#profile');if(!m.occupied){profile.innerHTML=`<div class="profile-top"><span class="tag">VACANT BED</span><span style="font-size:10px;color:#91a5ba">${m.bed.toUpperCase()}</span></div><h2>${m.bed} · Vacant</h2><p>No member assigned yet.</p><p>This bed is currently available.</p>`;return;}profile.innerHTML=`<div class="profile-top"><span class="tag">${type==='bed'?'BED SELECTED':type==='desk'?'DESK SELECTED':'RESIDENT PROFILE'}</span><span style="font-size:10px;color:#91a5ba">OCCUPIED</span></div><h2>${m.name}</h2><p><b>Student ID:</b> ${m.id}</p><div class="detail-grid"><div><small>Department</small><b>${m.dept}</b></div><div><small>Batch</small><b>${m.batch}</b></div><div><small>Phone</small><b>${m.phone}</b></div><div><small>Blood Group</small><b>${m.blood}</b></div><div class="wide"><small>Home District</small><b>${m.district}</b></div></div><p class="member-about">${m.about}</p>`;}
+
+const interact=document.querySelector('#interact');
+function openDoor(){doorTarget=Math.PI/2;}
+function closeDoor(){doorTarget=0;}
+function nearbyInteractable(){if(!walking)return null;const p=walkControls.getObject().position;let best=null,dist=2.35;for(const obj of clickable){const q=new THREE.Vector3();obj.getWorldPosition(q);const d=Math.hypot(p.x-q.x,p.z-q.z);if(d<dist){dist=d;best=obj}}return best;}
+function doInteract(){const p=walkControls.getObject().position;if(Math.hypot(p.x+6.7,p.z+12.0)<2.4){doorTarget=doorTarget===0?Math.PI/2:0;showToast(doorTarget?'Door 1107 opened':'Door 1107 closed');return;}const obj=nearObject||nearbyInteractable();if(!obj){showToast('Move closer to a bed, desk or the entrance door.');return;}const data=obj.userData;selectMember(data.member,data.type);showToast(data.type==='bed'?'Bed profile opened':'Study desk details opened');}
+document.addEventListener('keydown',e=>{if(e.code==='KeyE'&&walking){doInteract();}});
+document.querySelector('#dayNight').onclick=()=>{nightMode=!nightMode;scene.background=new THREE.Color(nightMode?'#080d19':'#172438');scene.fog.color.set(nightMode?'#080d19':'#172438');sun.intensity=nightMode?.28:2.4;document.querySelector('#dayNight').textContent=nightMode?'Day mode':'Night mode';showToast(nightMode?'Night lighting enabled':'Day lighting enabled');};
+document.querySelector('#lights').onclick=()=>{lightsOn=!lightsOn;roomLights.forEach(l=>l.visible=lightsOn);document.querySelector('#lights').textContent='Lights: '+(lightsOn?'ON':'OFF');showToast('Room lights '+(lightsOn?'turned on':'turned off'));};
+document.querySelector('#fanSwitch').onclick=()=>{fansOn=!fansOn;document.querySelector('#fanSwitch').textContent='Fans: '+(fansOn?'ON':'OFF');showToast('Ceiling fans '+(fansOn?'turned on':'turned off'));};
+const mapCanvas=document.querySelector('#minimap'),mapCtx=mapCanvas.getContext('2d');
+function drawMap(){const c=mapCtx;c.clearRect(0,0,180,225);c.fillStyle='#172438';c.fillRect(0,0,180,225);c.strokeStyle='#dce5ed';c.lineWidth=3;c.strokeRect(10,10,160,205);c.fillStyle='#b58a60';const pts=[[5,-10.8],[8.25,-3.6],[8.25,8],[-5,10.8],[-8.25,0]];for(let i=0;i<5;i++){const [x,z]=pts[i];c.fillRect(90+x*6-8,112+z*7-11,16,22);c.fillStyle='#9ce6ca';c.fillText(''+(i+1),90+x*6-3,112+z*7+3);c.fillStyle='#b58a60';}const p=walking?walkControls.getObject().position:camera.position;c.fillStyle='#ffcf70';c.beginPath();c.arc(90+p.x*6,112+p.z*7,4,0,Math.PI*2);c.fill();c.fillStyle='#cbd7e5';c.font='9px sans-serif';c.fillText('ROOM MAP',12,222);}
+
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,false);if(hits.length){const d=hits[0].object.userData;selectMember(d.member,d.type)}});
+const toast=document.querySelector('#toast');
+const walkButton=document.querySelector('#walk');
+function stopWalking(){if(walkControls.isLocked)walkControls.unlock();walking=false;controls.enabled=true;closeDoor();interact.style.display='none';walkButton.textContent='Enter room';document.querySelector('#hint').textContent='Drag to rotate · Scroll to zoom · Click a bed or desk to explore';}
+walkButton.onclick=()=>{if(!walking){walking=true;controls.enabled=false;camera.position.set(-6.7,1.7,-11.2);camera.rotation.set(0,0,0);openDoor();walkControls.lock();walkButton.textContent='Exit walk';document.querySelector('#hint').textContent='WASD: move · Mouse: look · Shift: run · Esc: exit';showToast('You are at the doorway. Use W A S D to walk and your mouse to look around.');}else stopWalking()};
+walkControls.addEventListener('unlock',()=>{if(walking){walking=false;controls.enabled=true;walkButton.textContent='Enter room';closeDoor();interact.style.display='none';}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&walking)e.preventDefault();});
+document.addEventListener('keyup',e=>{keys[e.code]=false;});
+// Simple physical boundaries and furniture collision so the player stays inside the room.
+const obstacles=[
+ {x:5,z:-10.8,w:7,d:3},{x:8.25,z:-3.6,w:3,d:7},{x:8.25,z:8,w:3,d:7},{x:-5,z:10.8,w:7,d:3},{x:-8.25,z:0,w:3,d:7},
+ {x:4.6,z:-7.8,w:3.8,d:2.3},{x:4.8,z:-3.4,w:3.8,d:2.3},{x:4.8,z:6,w:3.8,d:2.3},{x:-5,z:7.2,w:3.8,d:2.3},{x:-4.8,z:-1.6,w:3.8,d:2.3}
+];
+function canMoveTo(x,z){const r=.42;if(x< -9.45||x>9.45||z>11.95)return false;if(z< -11.95){return x>-8.35&&x<-5.05;}for(const o of obstacles){if(Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)return false;}return true;}
+function updateWalking(dt){if(!walking||!walkControls.isLocked)return;let speed=(keys.ShiftLeft||keys.ShiftRight)?6.2:3.5;let forward=0,side=0;if(keys.KeyW||keys.ArrowUp)forward+=1;if(keys.KeyS||keys.ArrowDown)forward-=1;if(keys.KeyA||keys.ArrowLeft)side-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(!forward&&!side)return;const len=Math.hypot(forward,side);forward/=len;side/=len;const obj=walkControls.getObject();const old=obj.position.clone();walkControls.moveForward(forward*speed*dt);walkControls.moveRight(side*speed*dt);obj.position.y=1.7;if(!canMoveTo(obj.position.x,obj.position.z)){obj.position.x=old.x;obj.position.z=old.z;}nearObject=nearbyInteractable();interact.style.display=nearObject?'block':'none';}
+document.querySelector('#reset').onclick=()=>{stopWalking();camera.position.set(22,20,28);controls.target.set(0,2,0);controls.update()};document.querySelector('#top').onclick=()=>{stopWalking();camera.position.set(0,42,.1);controls.target.set(0,0,0);controls.update()};
+setTimeout(()=>{showToast('Select a bed or desk, or choose Enter room to walk inside.');},900);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);resize();
+let previous=performance.now();function animate(now=performance.now()){requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.05);previous=now;if(walking)updateWalking(dt);else controls.update();doorAngle+=(doorTarget-doorAngle)*Math.min(1,dt*4);doorPivot.rotation.y=-doorAngle;if(fansOn)fanAssemblies.forEach(f=>{f.rotation.y+=dt*2.1});drawMap();renderer.render(scene,camera)}animate();
+</script>
+</body></html>
